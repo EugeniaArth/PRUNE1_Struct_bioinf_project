@@ -273,6 +273,7 @@ gs = fig.add_gridspec(3, 3, height_ratios=[1.25, 1, 1], hspace=0.45, wspace=0.28
 
 # panel A — Ramachandran
 ax = fig.add_subplot(gs[0, 0])
+ax.text(-0.32, 1.05, "A", transform=ax.transAxes, fontsize=14, fontweight="bold", va="top")
 rama.background(ax)
 ax.scatter(pp["phi"][gen], pp["psi"][gen], s=9, color=DK, alpha=0.7, linewidths=0,
            label="general", zorder=2)
@@ -291,6 +292,7 @@ ax.set_title(f"Ramachandran — {label} chain {chain}\n"
 
 # panel B — secondary structure track
 ax = fig.add_subplot(gs[0, 1:])
+ax.text(-0.04, 1.05, "B", transform=ax.transAxes, fontsize=14, fontweight="bold", va="top")
 colmap = {"H": "#d8563c", "E": "#e8b23a", "L": "#c8ced6"}
 for i, s in enumerate(ss):
     ax.axvspan(ss_resids[i] - 0.5, ss_resids[i] + 0.5, color=colmap[s], lw=0)
@@ -307,6 +309,7 @@ ax.set_title(f"Secondary structure along the chain — "
 
 # panel C — B-factor or pLDDT
 ax = fig.add_subplot(gs[1, :2])
+ax.text(-0.09, 1.05, "C", transform=ax.transAxes, fontsize=14, fontweight="bold", va="top")
 if is_model:
     ax.plot(bresid, bvals, color=DK, lw=1.3)
     for lo, hi, col in [(90, 100, "#0053D6"), (70, 90, "#65CBF3"),
@@ -337,6 +340,7 @@ ax.spines[["top", "right"]].set_visible(False)
 
 # panel D — burial histogram
 ax = fig.add_subplot(gs[1, 2])
+ax.text(-0.25, 1.05, "D", transform=ax.transAxes, fontsize=14, fontweight="bold", va="top")
 ax.hist(vals, bins=24, color=GREY, edgecolor="white")
 ax.axvline(BURIED_CUTOFF, color=ACC, lw=2)
 ax.axvline(EXPOSED_CUTOFF, color=ORA, lw=2)
@@ -348,6 +352,7 @@ ax.set_title("Burial distribution", fontsize=11)
 
 # panel E — burial along the chain, with the core marked
 ax = fig.add_subplot(gs[2, :2])
+ax.text(-0.09, 1.05, "E", transform=ax.transAxes, fontsize=14, fontweight="bold", va="top")
 sasa_resid = np.array([k[1] for k in keys])
 o = np.argsort(sasa_resid)
 ax.plot(sasa_resid[o], vals[o], color=DK, lw=1.0)
@@ -366,6 +371,7 @@ ax.set_title("Burial along the chain — the shaded troughs are your hydrophobic
 
 # panel F — comparison, or amino-acid composition of the core
 ax = fig.add_subplot(gs[2, 2])
+ax.text(-0.25, 1.05, "F", transform=ax.transAxes, fontsize=14, fontweight="bold", va="top")
 if cmp_rows:
     names = ["all\nresidues", "core\nonly"]
     ax.bar([0, 1], [c[1] for c in cmp_rows], color=[ORA, ACC], width=0.55)
@@ -399,25 +405,7 @@ plt.close(fig)
 say("## Figures")
 say()
 say(f"![panels]({figname})")
-say()
-say("## Questions to answer in your own words")
-say()
-for q in [
-    "Which secondary-structure class does your protein belong to (all-α, all-β, α/β, "
-    "α+β), and which numbers above support that?",
-    "Pick one glycine and one proline in your structure. What would happen if each were "
-    "substituted, and why — use their φ/ψ values, not general statements.",
-    "Name one buried and one exposed residue from the lists above. For each, say what you "
-    "would expect a hydrophobic-to-polar substitution to do, and why they differ.",
-    "If your file has more than one chain: are the interface residues of the isolated "
-    "monomer buried or exposed? If it has one chain: is that the biological unit?",
-    "Look at the B-factor (or pLDDT) profile. Where is the structure least reliable, and "
-    "would you trust a structural argument about a variant in that region?",
-    "Any Ramachandran outliers? For each, decide whether it is a real strained "
-    "conformation or a modelling error, and say how you decided.",
-]:
-    say(textwrap.fill(f"{q}", 96, initial_indent="- ", subsequent_indent="  "))
-say()
+
 
 out = f"report_{label}.md"
 open(out, "w", encoding="utf-8").write("\n".join(report) + "\n")

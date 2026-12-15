@@ -52,19 +52,3 @@ Secondary structure string (H = helix, E = strand, L = loop):
 ## Figures
 
 ![panels](panels_AF-Q86TP1.png)
-
-## Questions to answer in your own words
-
-- Which secondary-structure class does your protein belong to (all-α, all-β, α/β, α+β), and
-  which numbers above support that?
-- Pick one glycine and one proline in your structure. What would happen if each were
-  substituted, and why — use their φ/ψ values, not general statements.
-- Name one buried and one exposed residue from the lists above. For each, say what you would
-  expect a hydrophobic-to-polar substitution to do, and why they differ.
-- If your file has more than one chain: are the interface residues of the isolated monomer
-  buried or exposed? If it has one chain: is that the biological unit?
-- Look at the B-factor (or pLDDT) profile. Where is the structure least reliable, and would you
-  trust a structural argument about a variant in that region?
-- Any Ramachandran outliers? For each, decide whether it is a real strained conformation or a
-  modelling error, and say how you decided.
-
