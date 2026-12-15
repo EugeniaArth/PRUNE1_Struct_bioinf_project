@@ -1,0 +1,9 @@
+{
+  "wt_vs_mutant": {
+    "overall_rmsd": 50.24,
+    "num_aligned_atoms": 400,
+    "mutant_ptm": 0.55,
+    "mutant_ranking_score": 0.66,
+    "note": "RMSD is large because removal of inter-domain linker (53 aa) forces DHH and DHHA2 domains into abnormal relative orientation"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "accessed": "2026-12-11",
+  "gene": "PRUNE1",
+  "gene_location": {
+    "gene_id": "ENSG00000143363",
+    "chromosome": "1",
+    "start": 151008408,
+    "end": 151035714,
+    "strand": 1,
+    "biotype": "protein_coding",
+    "description": "prune exopolyphosphatase 1 [Source:HGNC Symbol;Acc:HGNC:13420]"
+  },
+  "mode_of_inheritance": "autosomal_recessive",
+  "penetrance": "complete",
+  "founder_effect": true,
+  "carrier_state": "heterozygotes_unaffected"
+}
