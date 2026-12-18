@@ -1,0 +1,395 @@
+{
+  "condition": "mutant_mg_aqp",
+  "folder": "/Users/eugenianikonorova/Documents/ITMO/Second_year/Structural_Bioinformatics/Project/data/structures/PRUNE1_Mg_AQP_Comparison/mutant_mg_aqp",
+  "models": [
+    {
+      "condition": "mutant_mg_aqp",
+      "model": 0,
+      "protein_length_aa": 400,
+      "pTM": 0.61,
+      "ipTM": 0.89,
+      "ranking_score": 0.94,
+      "mean_CA_confidence_DHH": 84.79,
+      "mean_CA_confidence_DHHA2": 93.85,
+      "mean_CA_confidence_C_tail": 40.53,
+      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+    },
+    {
+      "condition": "mutant_mg_aqp",
+      "model": 1,
+      "protein_length_aa": 400,
+      "pTM": 0.6,
+      "ipTM": 0.87,
+      "ranking_score": 0.92,
+      "mean_CA_confidence_DHH": 86.16,
+      "mean_CA_confidence_DHHA2": 94.05,
+      "mean_CA_confidence_C_tail": 36.57,
+      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+    },
+    {
+      "condition": "mutant_mg_aqp",
+      "model": 2,
+      "protein_length_aa": 400,
+      "pTM": 0.61,
+      "ipTM": 0.86,
+      "ranking_score": 0.92,
+      "mean_CA_confidence_DHH": 84.98,
+      "mean_CA_confidence_DHHA2": 93.95,
+      "mean_CA_confidence_C_tail": 41.31,
+      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+    },
+    {
+      "condition": "mutant_mg_aqp",
+      "model": 3,
+      "protein_length_aa": 400,
+      "pTM": 0.61,
+      "ipTM": 0.88,
+      "ranking_score": 0.91,
+      "mean_CA_confidence_DHH": 84.61,
+      "mean_CA_confidence_DHHA2": 93.71,
+      "mean_CA_confidence_C_tail": 41.37,
+      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+    },
+    {
+      "condition": "mutant_mg_aqp",
+      "model": 4,
+      "protein_length_aa": 400,
+      "pTM": 0.6,
+      "ipTM": 0.86,
+      "ranking_score": 0.89,
+      "mean_CA_confidence_DHH": 84.63,
+      "mean_CA_confidence_DHHA2": 93.72,
+      "mean_CA_confidence_C_tail": 41.38,
+      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+    }
+  ],
+  "contacts": [
+    {
+      "condition": "mutant_mg_aqp",
+      "model": 0,
+      "mg_sites": [
+        {
+          "ion_chain": "C",
+          "CIF_confidence_field": 76.83,
+          "closest_protein_atom": {
+            "residue_input": "ARG295",
+            "residue_WT_equivalent": "ARG348",
+            "atom": "NH2",
+            "element": "N",
+            "distance_A": 3.245
+          },
+          "protein_donors_le_3_3A": [
+            {
+              "residue_input": "ARG295",
+              "residue_WT_equivalent": "ARG348",
+              "atom": "NH2",
+              "element": "N",
+              "distance_A": 3.245
+            }
+          ],
+          "AQP_donors_le_3_2A": [
+            {
+              "atom": "O1D",
+              "element": "O",
+              "distance_A": 2.211
+            },
+            {
+              "atom": "O2B",
+              "element": "O",
+              "distance_A": 2.248
+            }
+          ]
+        }
+      ],
+      "aqp_protein_atom_pairs_le_4A": 72,
+      "aqp_contact_residues_input": [
+        "PRO64",
+        "LEU65",
+        "LYS186",
+        "TYR201",
+        "ILE234",
+        "PHE236",
+        "PRO242",
+        "ARG244",
+        "SER294",
+        "ARG295",
+        "LYS296"
+      ],
+      "aqp_contact_residues_WT_equivalent": [
+        "PRO64",
+        "LEU65",
+        "LYS239",
+        "TYR254",
+        "ILE287",
+        "PHE289",
+        "PRO295",
+        "ARG297",
+        "SER347",
+        "ARG348",
+        "LYS349"
+      ],
+      "aqp_mean_CIF_confidence_field": 72.03,
+      "mg_count": 1,
+      "aqp_atom_count": 35
+    },
+    {
+      "condition": "mutant_mg_aqp",
+      "model": 1,
+      "mg_sites": [
+        {
+          "ion_chain": "C",
+          "CIF_confidence_field": 76.43,
+          "closest_protein_atom": {
+            "residue_input": "ARG295",
+            "residue_WT_equivalent": "ARG348",
+            "atom": "NH2",
+            "element": "N",
+            "distance_A": 3.538
+          },
+          "protein_donors_le_3_3A": [],
+          "AQP_donors_le_3_2A": [
+            {
+              "atom": "O2G",
+              "element": "O",
+              "distance_A": 2.018
+            },
+            {
+              "atom": "O1A",
+              "element": "O",
+              "distance_A": 2.086
+            },
+            {
+              "atom": "O2B",
+              "element": "O",
+              "distance_A": 2.854
+            },
+            {
+              "atom": "O3A",
+              "element": "O",
+              "distance_A": 3.037
+            }
+          ]
+        }
+      ],
+      "aqp_protein_atom_pairs_le_4A": 53,
+      "aqp_contact_residues_input": [
+        "GLN185",
+        "LYS186",
+        "ARG244",
+        "SER294",
+        "ARG295",
+        "LYS296"
+      ],
+      "aqp_contact_residues_WT_equivalent": [
+        "GLN238",
+        "LYS239",
+        "ARG297",
+        "SER347",
+        "ARG348",
+        "LYS349"
+      ],
+      "aqp_mean_CIF_confidence_field": 69.76,
+      "mg_count": 1,
+      "aqp_atom_count": 35
+    },
+    {
+      "condition": "mutant_mg_aqp",
+      "model": 2,
+      "mg_sites": [
+        {
+          "ion_chain": "C",
+          "CIF_confidence_field": 79.0,
+          "closest_protein_atom": {
+            "residue_input": "ARG295",
+            "residue_WT_equivalent": "ARG348",
+            "atom": "NH2",
+            "element": "N",
+            "distance_A": 4.139
+          },
+          "protein_donors_le_3_3A": [],
+          "AQP_donors_le_3_2A": [
+            {
+              "atom": "O1G",
+              "element": "O",
+              "distance_A": 2.04
+            },
+            {
+              "atom": "O1D",
+              "element": "O",
+              "distance_A": 2.254
+            }
+          ]
+        }
+      ],
+      "aqp_protein_atom_pairs_le_4A": 40,
+      "aqp_contact_residues_input": [
+        "LYS186",
+        "SER294",
+        "ARG295",
+        "LYS296"
+      ],
+      "aqp_contact_residues_WT_equivalent": [
+        "LYS239",
+        "SER347",
+        "ARG348",
+        "LYS349"
+      ],
+      "aqp_mean_CIF_confidence_field": 65.9,
+      "mg_count": 1,
+      "aqp_atom_count": 35
+    },
+    {
+      "condition": "mutant_mg_aqp",
+      "model": 3,
+      "mg_sites": [
+        {
+          "ion_chain": "C",
+          "CIF_confidence_field": 76.59,
+          "closest_protein_atom": {
+            "residue_input": "ARG295",
+            "residue_WT_equivalent": "ARG348",
+            "atom": "NH2",
+            "element": "N",
+            "distance_A": 3.102
+          },
+          "protein_donors_le_3_3A": [
+            {
+              "residue_input": "ARG295",
+              "residue_WT_equivalent": "ARG348",
+              "atom": "NH2",
+              "element": "N",
+              "distance_A": 3.102
+            }
+          ],
+          "AQP_donors_le_3_2A": [
+            {
+              "atom": "O1B",
+              "element": "O",
+              "distance_A": 1.946
+            },
+            {
+              "atom": "O1D",
+              "element": "O",
+              "distance_A": 2.134
+            }
+          ]
+        }
+      ],
+      "aqp_protein_atom_pairs_le_4A": 64,
+      "aqp_contact_residues_input": [
+        "PRO64",
+        "LEU65",
+        "LYS186",
+        "TYR201",
+        "ILE234",
+        "PHE236",
+        "PRO242",
+        "ARG244",
+        "SER294",
+        "ARG295",
+        "LYS296"
+      ],
+      "aqp_contact_residues_WT_equivalent": [
+        "PRO64",
+        "LEU65",
+        "LYS239",
+        "TYR254",
+        "ILE287",
+        "PHE289",
+        "PRO295",
+        "ARG297",
+        "SER347",
+        "ARG348",
+        "LYS349"
+      ],
+      "aqp_mean_CIF_confidence_field": 72.01,
+      "mg_count": 1,
+      "aqp_atom_count": 35
+    },
+    {
+      "condition": "mutant_mg_aqp",
+      "model": 4,
+      "mg_sites": [
+        {
+          "ion_chain": "C",
+          "CIF_confidence_field": 74.83,
+          "closest_protein_atom": {
+            "residue_input": "ARG295",
+            "residue_WT_equivalent": "ARG348",
+            "atom": "NH2",
+            "element": "N",
+            "distance_A": 3.373
+          },
+          "protein_donors_le_3_3A": [],
+          "AQP_donors_le_3_2A": [
+            {
+              "atom": "O1B",
+              "element": "O",
+              "distance_A": 1.914
+            },
+            {
+              "atom": "O1D",
+              "element": "O",
+              "distance_A": 2.136
+            }
+          ]
+        }
+      ],
+      "aqp_protein_atom_pairs_le_4A": 68,
+      "aqp_contact_residues_input": [
+        "PRO64",
+        "LEU65",
+        "LYS186",
+        "TYR201",
+        "ILE234",
+        "PHE236",
+        "PRO242",
+        "ARG244",
+        "SER294",
+        "ARG295",
+        "LYS296"
+      ],
+      "aqp_contact_residues_WT_equivalent": [
+        "PRO64",
+        "LEU65",
+        "LYS239",
+        "TYR254",
+        "ILE287",
+        "PHE289",
+        "PRO295",
+        "ARG297",
+        "SER347",
+        "ARG348",
+        "LYS349"
+      ],
+      "aqp_mean_CIF_confidence_field": 68.43,
+      "mg_count": 1,
+      "aqp_atom_count": 35
+    }
+  ],
+  "region_ranges": {
+    "DHH": [
+      20,
+      172,
+      20,
+      172
+    ],
+    "DHHA2_surviving": [
+      174,
+      306,
+      227,
+      359
+    ],
+    "C_tail": [
+      307,
+      400,
+      360,
+      453
+    ]
+  },
+  "mean_pTM": 0.606,
+  "pTM_range": [
+    0.6,
+    0.61
+  ]
+}

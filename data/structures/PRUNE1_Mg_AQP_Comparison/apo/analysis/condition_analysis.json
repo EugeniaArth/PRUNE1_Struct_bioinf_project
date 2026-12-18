@@ -1,0 +1,148 @@
+{
+  "condition": "apo",
+  "folder": "/Users/eugenianikonorova/Documents/ITMO/Second_year/Structural_Bioinformatics/Project/data/structures/PRUNE1_Mg_AQP_Comparison/apo",
+  "models": [
+    {
+      "condition": "apo",
+      "model": 0,
+      "protein_length_aa": 453,
+      "pTM": 0.79,
+      "ipTM": null,
+      "ranking_score": 0.87,
+      "mean_CA_confidence_DHH": 96.28,
+      "mean_CA_confidence_DHHA2": 96.33,
+      "mean_CA_confidence_C_tail": 39.52,
+      "residue_mapping": "same numbering as WT"
+    },
+    {
+      "condition": "apo",
+      "model": 1,
+      "protein_length_aa": 453,
+      "pTM": 0.79,
+      "ipTM": null,
+      "ranking_score": 0.86,
+      "mean_CA_confidence_DHH": 96.3,
+      "mean_CA_confidence_DHHA2": 96.38,
+      "mean_CA_confidence_C_tail": 41.45,
+      "residue_mapping": "same numbering as WT"
+    },
+    {
+      "condition": "apo",
+      "model": 2,
+      "protein_length_aa": 453,
+      "pTM": 0.79,
+      "ipTM": null,
+      "ranking_score": 0.86,
+      "mean_CA_confidence_DHH": 96.49,
+      "mean_CA_confidence_DHHA2": 96.3,
+      "mean_CA_confidence_C_tail": 41.19,
+      "residue_mapping": "same numbering as WT"
+    },
+    {
+      "condition": "apo",
+      "model": 3,
+      "protein_length_aa": 453,
+      "pTM": 0.78,
+      "ipTM": null,
+      "ranking_score": 0.86,
+      "mean_CA_confidence_DHH": 96.11,
+      "mean_CA_confidence_DHHA2": 96.29,
+      "mean_CA_confidence_C_tail": 39.96,
+      "residue_mapping": "same numbering as WT"
+    },
+    {
+      "condition": "apo",
+      "model": 4,
+      "protein_length_aa": 453,
+      "pTM": 0.79,
+      "ipTM": null,
+      "ranking_score": 0.86,
+      "mean_CA_confidence_DHH": 96.38,
+      "mean_CA_confidence_DHHA2": 96.3,
+      "mean_CA_confidence_C_tail": 40.65,
+      "residue_mapping": "same numbering as WT"
+    }
+  ],
+  "contacts": [
+    {
+      "condition": "apo",
+      "model": 0,
+      "mg_sites": [],
+      "aqp_protein_atom_pairs_le_4A": 0,
+      "aqp_contact_residues_input": [],
+      "aqp_contact_residues_WT_equivalent": [],
+      "aqp_mean_CIF_confidence_field": null,
+      "mg_count": 0,
+      "aqp_atom_count": 0
+    },
+    {
+      "condition": "apo",
+      "model": 1,
+      "mg_sites": [],
+      "aqp_protein_atom_pairs_le_4A": 0,
+      "aqp_contact_residues_input": [],
+      "aqp_contact_residues_WT_equivalent": [],
+      "aqp_mean_CIF_confidence_field": null,
+      "mg_count": 0,
+      "aqp_atom_count": 0
+    },
+    {
+      "condition": "apo",
+      "model": 2,
+      "mg_sites": [],
+      "aqp_protein_atom_pairs_le_4A": 0,
+      "aqp_contact_residues_input": [],
+      "aqp_contact_residues_WT_equivalent": [],
+      "aqp_mean_CIF_confidence_field": null,
+      "mg_count": 0,
+      "aqp_atom_count": 0
+    },
+    {
+      "condition": "apo",
+      "model": 3,
+      "mg_sites": [],
+      "aqp_protein_atom_pairs_le_4A": 0,
+      "aqp_contact_residues_input": [],
+      "aqp_contact_residues_WT_equivalent": [],
+      "aqp_mean_CIF_confidence_field": null,
+      "mg_count": 0,
+      "aqp_atom_count": 0
+    },
+    {
+      "condition": "apo",
+      "model": 4,
+      "mg_sites": [],
+      "aqp_protein_atom_pairs_le_4A": 0,
+      "aqp_contact_residues_input": [],
+      "aqp_contact_residues_WT_equivalent": [],
+      "aqp_mean_CIF_confidence_field": null,
+      "mg_count": 0,
+      "aqp_atom_count": 0
+    }
+  ],
+  "region_ranges": {
+    "DHH": [
+      20,
+      172,
+      20,
+      172
+    ],
+    "DHHA2": [
+      215,
+      359,
+      215,
+      359
+    ],
+    "C_tail": [
+      360,
+      453,
+      360,
+      453
+    ]
+  },
+  "mean_pTM": 0.788,
+  "pTM_range": [
+    0.78,
+    0.79
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "input_directory": "/Users/eugenianikonorova/Documents/ITMO/Second_year/Structural_Bioinformatics/Project/data/structures/PRUNE1_Mg_AQP_Comparison/apo",
+  "job_request_file": "/Users/eugenianikonorova/Documents/ITMO/Second_year/Structural_Bioinformatics/Project/data/structures/PRUNE1_Mg_AQP_Comparison/apo/job_request.json",
+  "job_composition": {
+    "job_name": "2026-12-18_11:09_ WT",
+    "protein_lengths_aa": [
+      453
+    ],
+    "ions": [],
+    "ligands": []
+  },
+  "distance_method": "Euclidean distances calculated from AF3 mmCIF atom coordinates.",
+  "cutoffs_A": {
+    "Mg-protein O/N/S": 3.3,
+    "Mg-ligand O/N/S": 3.2,
+    "ligand-protein heavy atoms": 4.0
+  },
+  "model_results": [
+    {
+      "model": 0,
+      "model_file": "model_0.cif",
+      "summary_file": "summary_0.json",
+      "protein_chain": "A",
+      "protein_length_aa": 453,
+      "mg_count": 0,
+      "ligand_count": 0,
+      "pTM": 0.79,
+      "ipTM": null,
+      "ranking_score": 0.87,
+      "contacts": [],
+      "ligand_protein_contact_residues": []
+    },
+    {
+      "model": 1,
+      "model_file": "model_1.cif",
+      "summary_file": "summary_1.json",
+      "protein_chain": "A",
+      "protein_length_aa": 453,
+      "mg_count": 0,
+      "ligand_count": 0,
+      "pTM": 0.79,
+      "ipTM": null,
+      "ranking_score": 0.86,
+      "contacts": [],
+      "ligand_protein_contact_residues": []
+    },
+    {
+      "model": 2,
+      "model_file": "model_2.cif",
+      "summary_file": "summary_2.json",
+      "protein_chain": "A",
+      "protein_length_aa": 453,
+      "mg_count": 0,
+      "ligand_count": 0,
+      "pTM": 0.79,
+      "ipTM": null,
+      "ranking_score": 0.86,
+      "contacts": [],
+      "ligand_protein_contact_residues": []
+    },
+    {
+      "model": 3,
+      "model_file": "model_3.cif",
+      "summary_file": "summary_3.json",
+      "protein_chain": "A",
+      "protein_length_aa": 453,
+      "mg_count": 0,
+      "ligand_count": 0,
+      "pTM": 0.78,
+      "ipTM": null,
+      "ranking_score": 0.86,
+      "contacts": [],
+      "ligand_protein_contact_residues": []
+    },
+    {
+      "model": 4,
+      "model_file": "model_4.cif",
+      "summary_file": "summary_4.json",
+      "protein_chain": "A",
+      "protein_length_aa": 453,
+      "mg_count": 0,
+      "ligand_count": 0,
+      "pTM": 0.79,
+      "ipTM": null,
+      "ranking_score": 0.86,
+      "contacts": [],
+      "ligand_protein_contact_residues": []
+    }
+  ]
+}

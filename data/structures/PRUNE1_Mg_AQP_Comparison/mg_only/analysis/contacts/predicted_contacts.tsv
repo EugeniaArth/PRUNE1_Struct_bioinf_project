@@ -1,0 +1,21 @@
+model	interaction	ion_chain	ion	ion_CIF_confidence_field	ligand	ligand_chain	ligand_atom	ligand_element	ligand_CIF_confidence_field	residue	residue_number_input	residue_number_reference	atom	element	distance_A	CIF_confidence_field
+0	Mg-protein	B	MG	88.8						ASP	30	30	OD2	O	2.37	93.84
+0	Mg-protein	B	MG	88.8						ASP	106	106	OD1	O	1.945	90.7
+0	Mg-protein	B	MG	88.8						ASP	106	106	OD2	O	3.121	90.36
+0	Mg-protein	B	MG	88.8						HIS	127	127	NE2	N	2.197	89.95
+1	Mg-protein	B	MG	88.67						ASP	30	30	OD2	O	2.27	93.4
+1	Mg-protein	B	MG	88.67						ASP	106	106	OD1	O	2.037	90.84
+1	Mg-protein	B	MG	88.67						ASP	106	106	OD2	O	3.15	90.42
+1	Mg-protein	B	MG	88.67						HIS	127	127	NE2	N	2.265	89.57
+2	Mg-protein	B	MG	88.44						ASP	30	30	OD2	O	2.286	93.68
+2	Mg-protein	B	MG	88.44						ASP	106	106	OD1	O	2.073	90.28
+2	Mg-protein	B	MG	88.44						ASP	106	106	OD2	O	3.207	89.88
+2	Mg-protein	B	MG	88.44						HIS	127	127	NE2	N	2.212	89.92
+3	Mg-protein	B	MG	87.79						ASP	30	30	OD2	O	2.351	93.11
+3	Mg-protein	B	MG	87.79						ASP	106	106	OD1	O	1.94	89.49
+3	Mg-protein	B	MG	87.79						ASP	106	106	OD2	O	3.089	89.12
+3	Mg-protein	B	MG	87.79						HIS	127	127	NE2	N	2.252	89.07
+4	Mg-protein	B	MG	88.42						ASP	30	30	OD2	O	2.362	93.63
+4	Mg-protein	B	MG	88.42						ASP	106	106	OD1	O	1.957	90.1
+4	Mg-protein	B	MG	88.42						ASP	106	106	OD2	O	3.227	89.67
+4	Mg-protein	B	MG	88.42						HIS	127	127	NE2	N	2.209	90.0

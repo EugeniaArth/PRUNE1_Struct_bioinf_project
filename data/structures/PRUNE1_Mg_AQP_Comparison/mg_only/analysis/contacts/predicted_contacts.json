@@ -1,0 +1,380 @@
+{
+  "input_directory": "/Users/eugenianikonorova/Documents/ITMO/Second_year/Structural_Bioinformatics/Project/data/structures/PRUNE1_Mg_AQP_Comparison/mg_only",
+  "job_request_file": "/Users/eugenianikonorova/Documents/ITMO/Second_year/Structural_Bioinformatics/Project/data/structures/PRUNE1_Mg_AQP_Comparison/mg_only/job_request.json",
+  "job_composition": {
+    "job_name": "2026-12-18_11:15_oneMg",
+    "protein_lengths_aa": [
+      453
+    ],
+    "ions": [
+      {
+        "ion": "MG",
+        "count": 1
+      }
+    ],
+    "ligands": []
+  },
+  "distance_method": "Euclidean distances calculated from AF3 mmCIF atom coordinates.",
+  "cutoffs_A": {
+    "Mg-protein O/N/S": 3.3,
+    "Mg-ligand O/N/S": 3.2,
+    "ligand-protein heavy atoms": 4.0
+  },
+  "model_results": [
+    {
+      "model": 0,
+      "model_file": "model_0.cif",
+      "summary_file": "summary_0.json",
+      "protein_chain": "A",
+      "protein_length_aa": 453,
+      "mg_count": 1,
+      "ligand_count": 0,
+      "pTM": 0.79,
+      "ipTM": 0.95,
+      "ranking_score": 0.97,
+      "contacts": [
+        {
+          "model": 0,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.8,
+          "residue": "ASP",
+          "residue_number_input": 30,
+          "residue_number_reference": 30,
+          "atom": "OD2",
+          "element": "O",
+          "distance_A": 2.37,
+          "CIF_confidence_field": 93.84
+        },
+        {
+          "model": 0,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.8,
+          "residue": "ASP",
+          "residue_number_input": 106,
+          "residue_number_reference": 106,
+          "atom": "OD1",
+          "element": "O",
+          "distance_A": 1.945,
+          "CIF_confidence_field": 90.7
+        },
+        {
+          "model": 0,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.8,
+          "residue": "ASP",
+          "residue_number_input": 106,
+          "residue_number_reference": 106,
+          "atom": "OD2",
+          "element": "O",
+          "distance_A": 3.121,
+          "CIF_confidence_field": 90.36
+        },
+        {
+          "model": 0,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.8,
+          "residue": "HIS",
+          "residue_number_input": 127,
+          "residue_number_reference": 127,
+          "atom": "NE2",
+          "element": "N",
+          "distance_A": 2.197,
+          "CIF_confidence_field": 89.95
+        }
+      ],
+      "ligand_protein_contact_residues": []
+    },
+    {
+      "model": 1,
+      "model_file": "model_1.cif",
+      "summary_file": "summary_1.json",
+      "protein_chain": "A",
+      "protein_length_aa": 453,
+      "mg_count": 1,
+      "ligand_count": 0,
+      "pTM": 0.79,
+      "ipTM": 0.95,
+      "ranking_score": 0.96,
+      "contacts": [
+        {
+          "model": 1,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.67,
+          "residue": "ASP",
+          "residue_number_input": 30,
+          "residue_number_reference": 30,
+          "atom": "OD2",
+          "element": "O",
+          "distance_A": 2.27,
+          "CIF_confidence_field": 93.4
+        },
+        {
+          "model": 1,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.67,
+          "residue": "ASP",
+          "residue_number_input": 106,
+          "residue_number_reference": 106,
+          "atom": "OD1",
+          "element": "O",
+          "distance_A": 2.037,
+          "CIF_confidence_field": 90.84
+        },
+        {
+          "model": 1,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.67,
+          "residue": "ASP",
+          "residue_number_input": 106,
+          "residue_number_reference": 106,
+          "atom": "OD2",
+          "element": "O",
+          "distance_A": 3.15,
+          "CIF_confidence_field": 90.42
+        },
+        {
+          "model": 1,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.67,
+          "residue": "HIS",
+          "residue_number_input": 127,
+          "residue_number_reference": 127,
+          "atom": "NE2",
+          "element": "N",
+          "distance_A": 2.265,
+          "CIF_confidence_field": 89.57
+        }
+      ],
+      "ligand_protein_contact_residues": []
+    },
+    {
+      "model": 2,
+      "model_file": "model_2.cif",
+      "summary_file": "summary_2.json",
+      "protein_chain": "A",
+      "protein_length_aa": 453,
+      "mg_count": 1,
+      "ligand_count": 0,
+      "pTM": 0.79,
+      "ipTM": 0.95,
+      "ranking_score": 0.96,
+      "contacts": [
+        {
+          "model": 2,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.44,
+          "residue": "ASP",
+          "residue_number_input": 30,
+          "residue_number_reference": 30,
+          "atom": "OD2",
+          "element": "O",
+          "distance_A": 2.286,
+          "CIF_confidence_field": 93.68
+        },
+        {
+          "model": 2,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.44,
+          "residue": "ASP",
+          "residue_number_input": 106,
+          "residue_number_reference": 106,
+          "atom": "OD1",
+          "element": "O",
+          "distance_A": 2.073,
+          "CIF_confidence_field": 90.28
+        },
+        {
+          "model": 2,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.44,
+          "residue": "ASP",
+          "residue_number_input": 106,
+          "residue_number_reference": 106,
+          "atom": "OD2",
+          "element": "O",
+          "distance_A": 3.207,
+          "CIF_confidence_field": 89.88
+        },
+        {
+          "model": 2,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.44,
+          "residue": "HIS",
+          "residue_number_input": 127,
+          "residue_number_reference": 127,
+          "atom": "NE2",
+          "element": "N",
+          "distance_A": 2.212,
+          "CIF_confidence_field": 89.92
+        }
+      ],
+      "ligand_protein_contact_residues": []
+    },
+    {
+      "model": 3,
+      "model_file": "model_3.cif",
+      "summary_file": "summary_3.json",
+      "protein_chain": "A",
+      "protein_length_aa": 453,
+      "mg_count": 1,
+      "ligand_count": 0,
+      "pTM": 0.78,
+      "ipTM": 0.95,
+      "ranking_score": 0.96,
+      "contacts": [
+        {
+          "model": 3,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 87.79,
+          "residue": "ASP",
+          "residue_number_input": 30,
+          "residue_number_reference": 30,
+          "atom": "OD2",
+          "element": "O",
+          "distance_A": 2.351,
+          "CIF_confidence_field": 93.11
+        },
+        {
+          "model": 3,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 87.79,
+          "residue": "ASP",
+          "residue_number_input": 106,
+          "residue_number_reference": 106,
+          "atom": "OD1",
+          "element": "O",
+          "distance_A": 1.94,
+          "CIF_confidence_field": 89.49
+        },
+        {
+          "model": 3,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 87.79,
+          "residue": "ASP",
+          "residue_number_input": 106,
+          "residue_number_reference": 106,
+          "atom": "OD2",
+          "element": "O",
+          "distance_A": 3.089,
+          "CIF_confidence_field": 89.12
+        },
+        {
+          "model": 3,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 87.79,
+          "residue": "HIS",
+          "residue_number_input": 127,
+          "residue_number_reference": 127,
+          "atom": "NE2",
+          "element": "N",
+          "distance_A": 2.252,
+          "CIF_confidence_field": 89.07
+        }
+      ],
+      "ligand_protein_contact_residues": []
+    },
+    {
+      "model": 4,
+      "model_file": "model_4.cif",
+      "summary_file": "summary_4.json",
+      "protein_chain": "A",
+      "protein_length_aa": 453,
+      "mg_count": 1,
+      "ligand_count": 0,
+      "pTM": 0.79,
+      "ipTM": 0.95,
+      "ranking_score": 0.96,
+      "contacts": [
+        {
+          "model": 4,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.42,
+          "residue": "ASP",
+          "residue_number_input": 30,
+          "residue_number_reference": 30,
+          "atom": "OD2",
+          "element": "O",
+          "distance_A": 2.362,
+          "CIF_confidence_field": 93.63
+        },
+        {
+          "model": 4,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.42,
+          "residue": "ASP",
+          "residue_number_input": 106,
+          "residue_number_reference": 106,
+          "atom": "OD1",
+          "element": "O",
+          "distance_A": 1.957,
+          "CIF_confidence_field": 90.1
+        },
+        {
+          "model": 4,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.42,
+          "residue": "ASP",
+          "residue_number_input": 106,
+          "residue_number_reference": 106,
+          "atom": "OD2",
+          "element": "O",
+          "distance_A": 3.227,
+          "CIF_confidence_field": 89.67
+        },
+        {
+          "model": 4,
+          "interaction": "Mg-protein",
+          "ion_chain": "B",
+          "ion": "MG",
+          "ion_CIF_confidence_field": 88.42,
+          "residue": "HIS",
+          "residue_number_input": 127,
+          "residue_number_reference": 127,
+          "atom": "NE2",
+          "element": "N",
+          "distance_A": 2.209,
+          "CIF_confidence_field": 90.0
+        }
+      ],
+      "ligand_protein_contact_residues": []
+    }
+  ]
+}

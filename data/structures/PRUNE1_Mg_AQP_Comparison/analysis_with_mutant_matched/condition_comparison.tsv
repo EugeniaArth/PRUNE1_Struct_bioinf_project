@@ -1,0 +1,21 @@
+condition	model	protein_length_aa	pTM	ipTM	ranking_score	DHH_fit_RMSD_A	DHH_RMSD_vs_apo_A	DHHA2_or_surviving_RMSD_vs_apo_A	C_tail_RMSD_vs_apo_A	DHH_RMSD_vs_WT_Mg_AQP_A	DHHA2_RMSD_vs_WT_Mg_AQP_A	C_tail_RMSD_vs_WT_Mg_AQP_A	mean_CA_confidence_DHH	mean_CA_confidence_DHHA2_or_surviving	mean_CA_confidence_C_tail	residue_mapping
+apo	0	453	0.79	None	0.87	0.0	0.0	0.0	0.0	None	None	None	96.28	96.33	39.52	same numbering as WT
+apo	1	453	0.79	None	0.86	0.094	0.094	1.286	15.801	None	None	None	96.3	96.38	41.45	same numbering as WT
+apo	2	453	0.79	None	0.86	0.241	0.241	1.655	15.514	None	None	None	96.49	96.3	41.19	same numbering as WT
+apo	3	453	0.78	None	0.86	0.121	0.121	0.624	10.042	None	None	None	96.11	96.29	39.96	same numbering as WT
+apo	4	453	0.79	None	0.86	0.167	0.167	1.793	8.751	None	None	None	96.38	96.3	40.65	same numbering as WT
+mg_only	0	453	0.79	0.95	0.97	0.438	0.438	3.116	16.747	None	None	None	95.19	94.3	45.87	same numbering as WT
+mg_only	1	453	0.79	0.95	0.96	0.408	0.408	2.675	16.241	None	None	None	95.22	93.95	46.06	same numbering as WT
+mg_only	2	453	0.79	0.95	0.96	0.416	0.416	3.666	17.513	None	None	None	95.24	94.16	46.88	same numbering as WT
+mg_only	3	453	0.78	0.95	0.96	0.411	0.411	3.484	17.316	None	None	None	94.82	93.84	45.87	same numbering as WT
+mg_only	4	453	0.79	0.95	0.96	0.424	0.424	3.057	16.131	None	None	None	95.2	94.2	46.68	same numbering as WT
+mg_aqp	0	453	0.75	0.92	0.98	0.544	0.544	12.156	60.75	None	None	None	94.36	94.26	40.55	same numbering as WT
+mg_aqp	1	453	0.71	0.91	0.97	0.422	0.422	8.549	64.065	None	None	None	93.55	92.83	38.84	same numbering as WT
+mg_aqp	2	453	0.75	0.89	0.95	0.4	0.4	14.513	57.408	None	None	None	94.72	93.24	39.77	same numbering as WT
+mg_aqp	3	453	0.73	0.89	0.95	0.39	0.39	15.276	52.607	None	None	None	93.33	93.1	39.74	same numbering as WT
+mg_aqp	4	453	0.73	0.88	0.95	0.359	0.359	16.117	51.941	None	None	None	94.7	92.84	39.32	same numbering as WT
+mutant_mg_aqp	0	400	0.61	0.89	0.94	0.575	0.575	28.942	70.044	0.482	28.149	99.358	84.79	93.85	40.53	mutant174-306=WT227-359; mutant307-400=WT360-453
+mutant_mg_aqp	1	400	0.6	0.87	0.92	0.441	0.441	28.701	88.066	0.586	27.758	109.448	86.16	94.05	36.57	mutant174-306=WT227-359; mutant307-400=WT360-453
+mutant_mg_aqp	2	400	0.61	0.86	0.92	0.566	0.566	28.513	66.976	0.43	27.581	97.787	84.98	93.95	41.31	mutant174-306=WT227-359; mutant307-400=WT360-453
+mutant_mg_aqp	3	400	0.61	0.88	0.91	0.427	0.427	28.975	61.318	0.55	27.874	91.754	84.61	93.71	41.37	mutant174-306=WT227-359; mutant307-400=WT360-453
+mutant_mg_aqp	4	400	0.6	0.86	0.89	0.439	0.439	28.891	70.02	0.573	27.927	101.228	84.63	93.72	41.38	mutant174-306=WT227-359; mutant307-400=WT360-453

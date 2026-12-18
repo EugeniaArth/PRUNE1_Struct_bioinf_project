@@ -1,0 +1,6 @@
+condition	model	protein_length_aa	pTM	ipTM	ranking_score	mean_CA_confidence_DHH	mean_CA_confidence_DHHA2	mean_CA_confidence_C_tail	residue_mapping
+apo	0	453	0.79	None	0.87	96.28	96.33	39.52	same numbering as WT
+apo	1	453	0.79	None	0.86	96.3	96.38	41.45	same numbering as WT
+apo	2	453	0.79	None	0.86	96.49	96.3	41.19	same numbering as WT
+apo	3	453	0.78	None	0.86	96.11	96.29	39.96	same numbering as WT
+apo	4	453	0.79	None	0.86	96.38	96.3	40.65	same numbering as WT

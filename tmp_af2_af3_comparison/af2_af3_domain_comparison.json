@@ -1,0 +1,426 @@
+{
+  "reference": "AF-Q86TP1-F1-model_v6.pdb (AF2 WT)",
+  "alignment": "AF3 chains fitted to AF2 using C\u03b1 atoms in residues 20\u2013172 (DHH)",
+  "domains": {
+    "DHH_20_172": [
+      20,
+      172
+    ],
+    "DHHA2_215_359": [
+      215,
+      359
+    ],
+    "C_tail_360_453": [
+      360,
+      453
+    ]
+  },
+  "models": [
+    {
+      "condition": "apo",
+      "model": 0,
+      "pTM": 0.79,
+      "iptm": null,
+      "DHH_fit_RMSD_A": 0.442,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.442,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 96.28
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 1.22,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 96.33
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 13.254,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 39.52
+        }
+      }
+    },
+    {
+      "condition": "apo",
+      "model": 1,
+      "pTM": 0.79,
+      "iptm": null,
+      "DHH_fit_RMSD_A": 0.452,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.452,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 96.3
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 2.149,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 96.38
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 19.678,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 41.45
+        }
+      }
+    },
+    {
+      "condition": "apo",
+      "model": 2,
+      "pTM": 0.79,
+      "iptm": null,
+      "DHH_fit_RMSD_A": 0.535,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.535,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 96.49
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 2.494,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 96.3
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 21.54,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 41.19
+        }
+      }
+    },
+    {
+      "condition": "apo",
+      "model": 3,
+      "pTM": 0.78,
+      "iptm": null,
+      "DHH_fit_RMSD_A": 0.464,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.464,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 96.11
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 1.769,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 96.29
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 17.351,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 39.96
+        }
+      }
+    },
+    {
+      "condition": "apo",
+      "model": 4,
+      "pTM": 0.79,
+      "iptm": null,
+      "DHH_fit_RMSD_A": 0.497,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.497,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 96.38
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 2.655,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 96.3
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 16.902,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 40.65
+        }
+      }
+    },
+    {
+      "condition": "mg_only",
+      "model": 0,
+      "pTM": 0.79,
+      "iptm": 0.95,
+      "DHH_fit_RMSD_A": 0.665,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.665,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 95.19
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 4.196,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 94.3
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 19.23,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 45.87
+        }
+      }
+    },
+    {
+      "condition": "mg_only",
+      "model": 1,
+      "pTM": 0.79,
+      "iptm": 0.95,
+      "DHH_fit_RMSD_A": 0.633,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.633,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 95.22
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 3.765,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 93.95
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 19.024,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 46.06
+        }
+      }
+    },
+    {
+      "condition": "mg_only",
+      "model": 2,
+      "pTM": 0.79,
+      "iptm": 0.95,
+      "DHH_fit_RMSD_A": 0.636,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.636,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 95.24
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 4.739,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 94.16
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 20.187,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 46.88
+        }
+      }
+    },
+    {
+      "condition": "mg_only",
+      "model": 3,
+      "pTM": 0.78,
+      "iptm": 0.95,
+      "DHH_fit_RMSD_A": 0.622,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.622,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 94.82
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 4.536,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 93.84
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 19.514,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 45.87
+        }
+      }
+    },
+    {
+      "condition": "mg_only",
+      "model": 4,
+      "pTM": 0.79,
+      "iptm": 0.95,
+      "DHH_fit_RMSD_A": 0.648,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.648,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 95.2
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 4.113,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 94.2
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 18.452,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 46.68
+        }
+      }
+    },
+    {
+      "condition": "mg_aqp",
+      "model": 0,
+      "pTM": 0.75,
+      "iptm": 0.92,
+      "DHH_fit_RMSD_A": 0.525,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.525,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 94.36
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 12.869,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 94.26
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 66.619,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 40.55
+        }
+      }
+    },
+    {
+      "condition": "mg_aqp",
+      "model": 1,
+      "pTM": 0.71,
+      "iptm": 0.91,
+      "DHH_fit_RMSD_A": 0.631,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.631,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 93.55
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 9.369,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 92.83
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 68.559,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 38.84
+        }
+      }
+    },
+    {
+      "condition": "mg_aqp",
+      "model": 2,
+      "pTM": 0.75,
+      "iptm": 0.89,
+      "DHH_fit_RMSD_A": 0.613,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.613,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 94.72
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 15.087,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 93.24
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 58.97,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 39.77
+        }
+      }
+    },
+    {
+      "condition": "mg_aqp",
+      "model": 3,
+      "pTM": 0.73,
+      "iptm": 0.89,
+      "DHH_fit_RMSD_A": 0.59,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.59,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 93.33
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 15.872,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 93.1
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 54.001,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 39.74
+        }
+      }
+    },
+    {
+      "condition": "mg_aqp",
+      "model": 4,
+      "pTM": 0.73,
+      "iptm": 0.88,
+      "DHH_fit_RMSD_A": 0.577,
+      "regions": {
+        "DHH_20_172": {
+          "n_CA": 153,
+          "rmsd_A": 0.577,
+          "AF2_mean_CA_confidence": 95.12,
+          "AF3_mean_CA_confidence": 94.7
+        },
+        "DHHA2_215_359": {
+          "n_CA": 145,
+          "rmsd_A": 16.715,
+          "AF2_mean_CA_confidence": 94.79,
+          "AF3_mean_CA_confidence": 92.84
+        },
+        "C_tail_360_453": {
+          "n_CA": 94,
+          "rmsd_A": 58.545,
+          "AF2_mean_CA_confidence": 47.22,
+          "AF3_mean_CA_confidence": 39.32
+        }
+      }
+    }
+  ],
+  "interpretation_limit": "AF2 versus AF3 is a cross-version comparison. Differences are not attributable specifically to Mg\u00b2\u207a or AQP; compare the AF3 conditions to the AF3 apo control for that question. C-terminal values are especially sensitive to disorder and model uncertainty."
+}
