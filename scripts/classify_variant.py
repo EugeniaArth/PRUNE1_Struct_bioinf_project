@@ -231,7 +231,13 @@ CODON_PAT = re.compile(r"c\.(\d+)([ACGT]>[ACGT])?")
 NMD_BOUNDARY_NT = 50
 
 def analyse_coding_variant(hgvs_c, hgvs_p, geo):
-    """Analyse a coding (missense/nonsense/synonymous) variant."""
+    """Analyse a coding (missense/nonsense/synonymous) variant.
+
+    Intronic HGVS records are handled by analyse_splice_variant and must not be
+    reinterpreted as coding positions merely because they begin with digits.
+    """
+    if SPLICE_PAT.fullmatch(hgvs_c):
+        return None
     m = re.match(r"c\.(\d+)", hgvs_c)
     if not m:
         return None
@@ -313,8 +319,9 @@ def main():
                         help="Coding HGVS (default: c.521-2A>G)")
     parser.add_argument("--protein", default=None,
                         help="Protein HGVS (optional, helps variant class)")
-    parser.add_argument("--outdir", default=".",
-                        help="Output directory (default: .)")
+    default_outdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+    parser.add_argument("--outdir", default=default_outdir,
+                        help="Output directory (default: project data/)")
     args = parser.parse_args()
 
     outdir = args.outdir

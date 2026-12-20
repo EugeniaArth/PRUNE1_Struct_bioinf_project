@@ -8,21 +8,25 @@ Output: tab-separated tables with:
         - overlap of affected region with domains / linkers / active sites
 
 Usage:
-    python3 protein_localisation.py \\
+    python3 scripts/protein_localisation.py \\
         --gene PRUNE1 --uniprot Q86TP1 \\
         --variant c.521-2A>G \\
-        --classify-json ../Working_dir/variant_c.521_2A_gt_G.json \\
-        --plddt-json ../Working_dir/data/AF-Q86TP1-F1-confidence_v6.json \\
-        --outdir .
+        --classify-json data/variant_c.521_2A_gt_G.json \\
+        --cdna-fasta data/PRUNE1_cdna.fasta \\
+        --outdir data
 """
 
 import argparse
 import datetime
+import difflib
 import json
 import os
+import re
 import sys
+from pathlib import Path
 
 import requests
+from Bio.Seq import Seq
 
 ACCESS = datetime.date.today().isoformat()
 S = requests.Session()
@@ -38,6 +42,65 @@ def get(url, **params):
         except requests.RequestException:
             pass
     return None
+
+
+def read_fasta_sequence(path):
+    """Read a single FASTA sequence, ignoring its header and line wrapping."""
+    with open(path, encoding="utf-8") as handle:
+        return "".join(line.strip() for line in handle if line.strip() and not line.startswith(">"))
+
+
+def fetch_cdna_sequence(transcript_id):
+    """Fetch transcript cDNA from Ensembl REST as a fallback input."""
+    url=f"https://rest.ensembl.org/sequence/id/{transcript_id}"
+    try:
+        response=S.get(url,params={"type":"cdna"},headers={"Accept":"text/plain"},timeout=90)
+        if response.status_code==200:
+            return "".join(line.strip() for line in response.text.splitlines() if line.strip() and not line.startswith(">"))
+    except requests.RequestException:
+        pass
+    return None
+
+
+def exact_inframe_skip_mapping(classify_data, consequence, cdna_sequence):
+    """Translate the skipped-CDS product and align it to the reference protein.
+
+    This handles exon boundaries that split codons, which cannot be mapped to
+    protein coordinates by dividing c. coordinates by three alone.
+    """
+    geo=classify_data["transcript_geometry"]
+    cds_start=int(geo["cds_start"])
+    cds_end=int(geo["cds_end"])
+    cds=cdna_sequence[cds_start-1:cds_end]
+    if len(cds)!=int(geo["cds_len"]):
+        raise ValueError(f"cDNA/CDS length mismatch: extracted {len(cds)}, expected {geo['cds_len']}")
+    ref_protein=str(Seq(cds).translate(to_stop=True))
+    # Parse c.<start>–c.<end> from the HGVS coding interval.
+    numbers=[int(n) for n in re.findall(r"\d+",consequence["skipped_region_c"])]
+    if len(numbers)<2:
+        raise ValueError(f"Cannot parse coding interval: {consequence['skipped_region_c']}")
+    c_start,c_end=numbers[0],numbers[-1]
+    mutant_cds=cds[:c_start-1]+cds[c_end:]
+    mutant_protein=str(Seq(mutant_cds).translate(to_stop=True))
+    prefix=0
+    while prefix<min(len(ref_protein),len(mutant_protein)) and ref_protein[prefix]==mutant_protein[prefix]:
+        prefix+=1
+    suffix=0
+    max_suffix=min(len(ref_protein)-prefix,len(mutant_protein)-prefix)
+    while suffix<max_suffix and ref_protein[len(ref_protein)-1-suffix]==mutant_protein[len(mutant_protein)-1-suffix]:
+        suffix+=1
+    ref_changed=ref_protein[prefix:len(ref_protein)-suffix if suffix else len(ref_protein)]
+    mut_changed=mutant_protein[prefix:len(mutant_protein)-suffix if suffix else len(mutant_protein)]
+    return {
+        "reference_protein_length_aa":len(ref_protein),
+        "predicted_splice_product_length_aa":len(mutant_protein),
+        "reference_changed_start":prefix+1 if ref_changed else None,
+        "reference_changed_end":len(ref_protein)-suffix if ref_changed else None,
+        "reference_changed_sequence":ref_changed,
+        "mutant_junction_sequence":mut_changed,
+        "deleted_residue_count":len(ref_changed) if not mut_changed else None,
+        "mapping_method":"translate exon-skipped CDS, then identify the differing reference segment",
+    }
 
 
 # ──────────────────────────────────────────────── Fetch domain annotations
@@ -160,17 +223,17 @@ def classify_residue_environment(res_start, res_end, domains, protein_len):
     # Sort by start
     domain_spans.sort()
 
-    # Compute linker regions (gaps between domains)
+    # Compute non-overlapping gaps between domains/termini using 1-based residue coordinates.
     linker_spans = []
-    prev_end = 1
-    for ds, de, dn, da in domain_spans:
-        if ds > prev_end:
-            linker_spans.append((prev_end, ds - 1, f"linker_{prev_end}-{ds-1}"))
+    prev_end = 0
+    for index, (ds, de, dn, da) in enumerate(domain_spans):
+        gap_start = prev_end + 1
+        if ds > gap_start:
+            gap_label = "n_terminal" if index == 0 else "linker"
+            linker_spans.append((gap_start, ds - 1, f"{gap_label}_{gap_start}-{ds-1}"))
         prev_end = max(prev_end, de)
     if prev_end < protein_len:
-        linker_spans.append((prev_end, protein_len, f"c_terminal_{prev_end}-{protein_len}"))
-    if domain_spans and domain_spans[0][0] > 1:
-        linker_spans.insert(0, (1, domain_spans[0][0] - 1, f"n_terminal_1-{domain_spans[0][0]-1}"))
+        linker_spans.append((prev_end + 1, protein_len, f"c_terminal_{prev_end+1}-{protein_len}"))
 
     # Check overlap
     overlap_start = max(1, res_start)
@@ -210,43 +273,44 @@ def classify_residue_environment(res_start, res_end, domains, protein_len):
 
 
 # ──────────────────────────────────────── Compute affected residues from exons
-def compute_affected_residues(classify_data):
-    """From classify_variant.py JSON, compute which residues are affected.
+def compute_affected_residues(classify_data, cdna_sequence=None):
+    """Map splice products by translating the edited CDS, not by dividing c. positions.
 
-    For the in-frame product (Δexon), returns the residue range removed.
-    For coding variants, returns the single residue affected.
+    Exon boundaries may split codons. For in-frame exon skipping, the reference
+    and splice-product proteins are compared to identify the reference residue
+    segment removed or changed.
     """
     result = []
-
     splice = classify_data.get("splice_analysis")
-    geo = classify_data.get("transcript_geometry", {})
-    protein_len = geo.get("protein_len", 0)
-
     if splice:
-        for c in splice.get("splicing_consequences", []):
-            if c.get("reading_frame_maintained") and c.get("type") == "single_exon_skip":
-                # In-frame exon skipping: compute residue range removed
-                exon_num = c["skipped_exon"]
-                if exon_num and geo:
-                    ex = geo["exons"][exon_num - 1]
-                    start_c = ex["start_c"]
-                    end_c = ex["end_c"]
-                    # Residue n spans c.(3n-2) to c.(3n)
-                    # First residue affected: ceil(start_c / 3)
-                    # Last residue affected: floor(end_c / 3)
-                    res_start = (start_c + 2) // 3
-                    res_end = end_c // 3
-                    result.append({
-                        "consequence": f"Δexon{exon_num}",
-                        "affected_type": "deleted_region",
-                        "residue_start": res_start,
-                        "residue_end": res_end,
-                        "length_aa": res_end - res_start + 1,
-                        "description": f"deleted residues {res_start}-{res_end} ({res_end - res_start + 1} aa)",
-                    })
+        for consequence in splice.get("splicing_consequences", []):
+            if consequence.get("reading_frame_maintained") and consequence.get("type") == "single_exon_skip":
+                if not cdna_sequence:
+                    raise ValueError("Exact protein residue mapping for an in-frame splice product requires cDNA. Supply --cdna-fasta or allow Ensembl retrieval.")
+                mapping = exact_inframe_skip_mapping(classify_data, consequence, cdna_sequence)
+                start = mapping["reference_changed_start"]
+                end = mapping["reference_changed_end"]
+                deleted_n = mapping["deleted_residue_count"]
+                if start is None or end is None:
+                    continue
+                kind = "deleted_region" if deleted_n is not None else "splice_junction_altered_region"
+                result.append({
+                    "consequence": f"Δexon{consequence.get('skipped_exon', '?')}",
+                    "affected_type": kind,
+                    "residue_start": start,
+                    "residue_end": end,
+                    "length_aa": end-start+1,
+                    "deleted_sequence": mapping["reference_changed_sequence"],
+                    "splice_product_sequence_in_changed_region": mapping["mutant_junction_sequence"],
+                    "reference_protein_length": mapping["reference_protein_length_aa"],
+                    "splice_product_length": mapping["predicted_splice_product_length_aa"],
+                    "mapping_method": mapping["mapping_method"],
+                    "description": (f"deleted WT residues {start}-{end} ({deleted_n} aa); "
+                                   f"predicted splice-product length {mapping['predicted_splice_product_length_aa']} aa"),
+                })
 
-    coding = classify_data.get("coding_analysis")
-    if coding and coding.get("variant_class") in ("missense", "nonsense"):
+    coding = classify_data.get("coding_analysis") or {}
+    if coding.get("variant_class") in ("missense", "nonsense"):
         residue = coding.get("residue")
         if residue:
             result.append({
@@ -257,25 +321,38 @@ def compute_affected_residues(classify_data):
                 "length_aa": 1,
                 "description": f"residue {residue} ({coding.get('variant_class', '?')})",
             })
-
     return result
 
 
 # ───────────────────────────────────────────────────── Main
 def main():
+    project_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(
         description="Map variant-affected residues onto protein domains.")
     parser.add_argument("--gene", default="PRUNE1")
     parser.add_argument("--uniprot", default="Q86TP1")
     parser.add_argument("--variant", default="c.521-2A>G")
-    parser.add_argument("--classify-json", default="variant_c.521_2A_gt_G.json",
-                        help="JSON output from classify_variant.py")
+    parser.add_argument("--classify-json", default=None,
+                        help="JSON output from classify_variant.py (default: matching JSON in project data/)")
+    parser.add_argument("--cdna-fasta", default=None,
+                        help="Transcript cDNA FASTA for codon-aware splice-product mapping; fetched from Ensembl if omitted")
     parser.add_argument("--plddt-json", default=None,
                         help="AlphaFold confidence JSON (optional; fetched from API if not given)")
-    parser.add_argument("--outdir", default=".")
+    parser.add_argument("--outdir", default=None,
+                        help="Output directory (default: project data/)")
     args = parser.parse_args()
 
-    outdir = args.outdir
+    safe_name = args.variant.replace(">", "_gt_").replace("-", "_").replace("*", "X")
+    if args.classify_json is None:
+        candidate = project_root / "data" / f"variant_{safe_name}.json"
+        if not candidate.exists():
+            parser.error(f"No default classify JSON at {candidate}; supply --classify-json")
+        args.classify_json = str(candidate)
+    if args.cdna_fasta is None:
+        candidate = project_root / "data" / f"{args.gene}_cdna.fasta"
+        if candidate.exists():
+            args.cdna_fasta = str(candidate)
+    outdir = args.outdir or str(project_root / "data")
     os.makedirs(outdir, exist_ok=True)
 
     print(f"# protein_localisation.py — {args.gene} {args.variant}")
@@ -336,8 +413,25 @@ def main():
             print("\t...")
         print()
 
-    # 4. Compute affected residues
-    affected = compute_affected_residues(classify_data)
+    # 4. Fetch cDNA if needed and map in-frame splice products by translation
+    cdna_sequence = None
+    cdna_source = None
+    splice_data = classify_data.get("splice_analysis") or {}
+    needs_splice_translation = any(c.get("reading_frame_maintained") and c.get("type") == "single_exon_skip"
+                                   for c in splice_data.get("splicing_consequences", []))
+    if needs_splice_translation:
+        if args.cdna_fasta:
+            cdna_sequence = read_fasta_sequence(args.cdna_fasta)
+            cdna_source = args.cdna_fasta
+        else:
+            cdna_sequence = fetch_cdna_sequence(geo.get("transcript_id", ""))
+            cdna_source = f"Ensembl REST cDNA: {geo.get('transcript_id')}" if cdna_sequence else None
+        if not cdna_sequence:
+            raise SystemExit("Could not obtain transcript cDNA for exact protein residue mapping; provide --cdna-fasta.")
+        print(f"cDNA source for splice translation: {cdna_source}")
+
+    # 5. Compute affected residues using the translated splice product
+    affected = compute_affected_residues(classify_data, cdna_sequence)
     if not affected:
         print("  ! Could not determine affected residue range from variant")
         # Fallback: try to use coding analysis
@@ -424,6 +518,7 @@ def main():
         "gene": args.gene,
         "uniprot": args.uniprot,
         "variant": args.variant,
+        "cdna_source": cdna_source,
         "domains": domains,
         "affected_regions": affected,
         "protein_length": protein_len,

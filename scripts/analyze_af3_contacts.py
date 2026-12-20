@@ -8,9 +8,9 @@ Works with normalized names (model_0.cif, summary_0.json) and original AF3 names
 Example, WT + Mg2+ + AQP:
   python3 analyze_af3_contacts.py --models-dir data/structures/PRUNE1_Mg_AQP_Comparison/mg_aqp
 
-Example, Δexon5 mutant (map mutant positions after 173 to WT numbering):
+Example, Δexon5 mutant (map mutant positions after 174 to WT numbering):
   python3 analyze_af3_contacts.py --models-dir data/structures/PRUNE1_Mg_AQP_Comparison/mutant_mg_aqp \\
-      --residue-offset-after 173 --residue-offset 53
+      --residue-offset-after 174 --residue-offset 53
 
 Outputs, by default, go to <models-dir>/analysis/contacts/:
   predicted_contacts.json  nested contact records + input/model metadata

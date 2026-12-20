@@ -210,7 +210,8 @@ def main():
         description="Determine cellular consequence of a variant.")
     parser.add_argument("--gene", default="PRUNE1")
     parser.add_argument("--classify-json", default=None)
-    parser.add_argument("--outdir", default=".")
+    project_data = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+    parser.add_argument("--outdir", default=project_data)
     args = parser.parse_args()
 
     outdir = args.outdir

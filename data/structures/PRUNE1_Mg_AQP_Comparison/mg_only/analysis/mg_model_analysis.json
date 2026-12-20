@@ -1,0 +1,513 @@
+{
+  "analysis": "AF3 predicted metal\u2013protein contact analysis",
+  "source_job_request": "job_request.json",
+  "job_composition": {
+    "protein_lengths_aa": [
+      453
+    ],
+    "ions": [
+      {
+        "ion": "MG",
+        "count": 1
+      }
+    ],
+    "ligands": [],
+    "template_flags": [
+      true
+    ]
+  },
+  "input_protein_length_aa": 453,
+  "model_scores": [
+    {
+      "model": 0,
+      "ptm": 0.79,
+      "iptm": 0.95,
+      "ranking_score": 0.97,
+      "chain_ids": [
+        "A",
+        "B"
+      ],
+      "chain_pair_iptm": [
+        [
+          0.79,
+          0.95
+        ],
+        [
+          0.95,
+          null
+        ]
+      ],
+      "chain_pair_pae_min": [
+        [
+          0.76,
+          1.56
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "has_clash": 0.0
+    },
+    {
+      "model": 1,
+      "ptm": 0.79,
+      "iptm": 0.95,
+      "ranking_score": 0.96,
+      "chain_ids": [
+        "A",
+        "B"
+      ],
+      "chain_pair_iptm": [
+        [
+          0.79,
+          0.95
+        ],
+        [
+          0.95,
+          null
+        ]
+      ],
+      "chain_pair_pae_min": [
+        [
+          0.76,
+          1.56
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "has_clash": 0.0
+    },
+    {
+      "model": 2,
+      "ptm": 0.79,
+      "iptm": 0.95,
+      "ranking_score": 0.96,
+      "chain_ids": [
+        "A",
+        "B"
+      ],
+      "chain_pair_iptm": [
+        [
+          0.79,
+          0.95
+        ],
+        [
+          0.95,
+          null
+        ]
+      ],
+      "chain_pair_pae_min": [
+        [
+          0.76,
+          1.57
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "has_clash": 0.0
+    },
+    {
+      "model": 3,
+      "ptm": 0.78,
+      "iptm": 0.95,
+      "ranking_score": 0.96,
+      "chain_ids": [
+        "A",
+        "B"
+      ],
+      "chain_pair_iptm": [
+        [
+          0.78,
+          0.95
+        ],
+        [
+          0.95,
+          null
+        ]
+      ],
+      "chain_pair_pae_min": [
+        [
+          0.76,
+          1.62
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "has_clash": 0.0
+    },
+    {
+      "model": 4,
+      "ptm": 0.79,
+      "iptm": 0.95,
+      "ranking_score": 0.96,
+      "chain_ids": [
+        "A",
+        "B"
+      ],
+      "chain_pair_iptm": [
+        [
+          0.79,
+          0.95
+        ],
+        [
+          0.95,
+          null
+        ]
+      ],
+      "chain_pair_pae_min": [
+        [
+          0.76,
+          1.59
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "has_clash": 0.0
+    }
+  ],
+  "metal_sites": {
+    "B": {
+      "models": 5,
+      "mean_ion_cif_confidence_field": 88.42,
+      "models_with_at_least_three_O_N_S_donors_le_2_8A": 5,
+      "donor_atoms_within_3_2A_common_to_all_models": [
+        "ASP106:OD1",
+        "ASP30:OD2",
+        "HIS127:NE2"
+      ],
+      "per_model_donor_contacts": [
+        {
+          "model": 0,
+          "donors": [
+            {
+              "residue": 106,
+              "resname": "ASP",
+              "atom": "OD1",
+              "element": "O",
+              "distance_A": 1.945,
+              "cif_confidence_field": 90.7
+            },
+            {
+              "residue": 127,
+              "resname": "HIS",
+              "atom": "NE2",
+              "element": "N",
+              "distance_A": 2.197,
+              "cif_confidence_field": 89.95
+            },
+            {
+              "residue": 30,
+              "resname": "ASP",
+              "atom": "OD2",
+              "element": "O",
+              "distance_A": 2.37,
+              "cif_confidence_field": 93.84
+            },
+            {
+              "residue": 106,
+              "resname": "ASP",
+              "atom": "OD2",
+              "element": "O",
+              "distance_A": 3.121,
+              "cif_confidence_field": 90.36
+            }
+          ],
+          "closest_atom": {
+            "residue": 106,
+            "resname": "ASP",
+            "atom": "OD1",
+            "element": "O",
+            "distance_A": 1.945
+          }
+        },
+        {
+          "model": 1,
+          "donors": [
+            {
+              "residue": 106,
+              "resname": "ASP",
+              "atom": "OD1",
+              "element": "O",
+              "distance_A": 2.037,
+              "cif_confidence_field": 90.84
+            },
+            {
+              "residue": 127,
+              "resname": "HIS",
+              "atom": "NE2",
+              "element": "N",
+              "distance_A": 2.265,
+              "cif_confidence_field": 89.57
+            },
+            {
+              "residue": 30,
+              "resname": "ASP",
+              "atom": "OD2",
+              "element": "O",
+              "distance_A": 2.27,
+              "cif_confidence_field": 93.4
+            },
+            {
+              "residue": 106,
+              "resname": "ASP",
+              "atom": "OD2",
+              "element": "O",
+              "distance_A": 3.15,
+              "cif_confidence_field": 90.42
+            }
+          ],
+          "closest_atom": {
+            "residue": 106,
+            "resname": "ASP",
+            "atom": "OD1",
+            "element": "O",
+            "distance_A": 2.037
+          }
+        },
+        {
+          "model": 2,
+          "donors": [
+            {
+              "residue": 106,
+              "resname": "ASP",
+              "atom": "OD1",
+              "element": "O",
+              "distance_A": 2.073,
+              "cif_confidence_field": 90.28
+            },
+            {
+              "residue": 127,
+              "resname": "HIS",
+              "atom": "NE2",
+              "element": "N",
+              "distance_A": 2.212,
+              "cif_confidence_field": 89.92
+            },
+            {
+              "residue": 30,
+              "resname": "ASP",
+              "atom": "OD2",
+              "element": "O",
+              "distance_A": 2.286,
+              "cif_confidence_field": 93.68
+            }
+          ],
+          "closest_atom": {
+            "residue": 106,
+            "resname": "ASP",
+            "atom": "OD1",
+            "element": "O",
+            "distance_A": 2.073
+          }
+        },
+        {
+          "model": 3,
+          "donors": [
+            {
+              "residue": 106,
+              "resname": "ASP",
+              "atom": "OD1",
+              "element": "O",
+              "distance_A": 1.94,
+              "cif_confidence_field": 89.49
+            },
+            {
+              "residue": 127,
+              "resname": "HIS",
+              "atom": "NE2",
+              "element": "N",
+              "distance_A": 2.252,
+              "cif_confidence_field": 89.07
+            },
+            {
+              "residue": 30,
+              "resname": "ASP",
+              "atom": "OD2",
+              "element": "O",
+              "distance_A": 2.351,
+              "cif_confidence_field": 93.11
+            },
+            {
+              "residue": 106,
+              "resname": "ASP",
+              "atom": "OD2",
+              "element": "O",
+              "distance_A": 3.089,
+              "cif_confidence_field": 89.12
+            }
+          ],
+          "closest_atom": {
+            "residue": 106,
+            "resname": "ASP",
+            "atom": "OD1",
+            "element": "O",
+            "distance_A": 1.94
+          }
+        },
+        {
+          "model": 4,
+          "donors": [
+            {
+              "residue": 106,
+              "resname": "ASP",
+              "atom": "OD1",
+              "element": "O",
+              "distance_A": 1.957,
+              "cif_confidence_field": 90.1
+            },
+            {
+              "residue": 127,
+              "resname": "HIS",
+              "atom": "NE2",
+              "element": "N",
+              "distance_A": 2.209,
+              "cif_confidence_field": 90.0
+            },
+            {
+              "residue": 30,
+              "resname": "ASP",
+              "atom": "OD2",
+              "element": "O",
+              "distance_A": 2.362,
+              "cif_confidence_field": 93.63
+            }
+          ],
+          "closest_atom": {
+            "residue": 106,
+            "resname": "ASP",
+            "atom": "OD1",
+            "element": "O",
+            "distance_A": 1.957
+          }
+        }
+      ]
+    }
+  },
+  "contact_residue_ca_confidence_fields": [
+    {
+      "model": 0,
+      "residue": 106,
+      "resname": "ASP",
+      "ca_confidence_field": 95.75
+    },
+    {
+      "model": 0,
+      "residue": 127,
+      "resname": "HIS",
+      "ca_confidence_field": 93.27
+    },
+    {
+      "model": 0,
+      "residue": 30,
+      "resname": "ASP",
+      "ca_confidence_field": 97.37
+    },
+    {
+      "model": 1,
+      "residue": 106,
+      "resname": "ASP",
+      "ca_confidence_field": 95.75
+    },
+    {
+      "model": 1,
+      "residue": 127,
+      "resname": "HIS",
+      "ca_confidence_field": 93.07
+    },
+    {
+      "model": 1,
+      "residue": 30,
+      "resname": "ASP",
+      "ca_confidence_field": 97.17
+    },
+    {
+      "model": 2,
+      "residue": 106,
+      "resname": "ASP",
+      "ca_confidence_field": 95.65
+    },
+    {
+      "model": 2,
+      "residue": 127,
+      "resname": "HIS",
+      "ca_confidence_field": 93.07
+    },
+    {
+      "model": 2,
+      "residue": 30,
+      "resname": "ASP",
+      "ca_confidence_field": 97.27
+    },
+    {
+      "model": 3,
+      "residue": 106,
+      "resname": "ASP",
+      "ca_confidence_field": 95.15
+    },
+    {
+      "model": 3,
+      "residue": 127,
+      "resname": "HIS",
+      "ca_confidence_field": 92.37
+    },
+    {
+      "model": 3,
+      "residue": 30,
+      "resname": "ASP",
+      "ca_confidence_field": 96.97
+    },
+    {
+      "model": 4,
+      "residue": 106,
+      "resname": "ASP",
+      "ca_confidence_field": 95.55
+    },
+    {
+      "model": 4,
+      "residue": 127,
+      "resname": "HIS",
+      "ca_confidence_field": 93.27
+    },
+    {
+      "model": 4,
+      "residue": 30,
+      "resname": "ASP",
+      "ca_confidence_field": 97.27
+    }
+  ],
+  "reference_alignment": {
+    "fit_region": "DHH residues 20-172",
+    "fit_n_ca": 153,
+    "fit_rmsd_A": 0.665,
+    "regions_after_DHH_fit": {
+      "DHH_20_172": {
+        "n_ca": 153,
+        "rmsd_A": 0.665
+      },
+      "DHHA2_215_359": {
+        "n_ca": 145,
+        "rmsd_A": 4.196
+      },
+      "C_terminal_360_453": {
+        "n_ca": 94,
+        "rmsd_A": 19.23
+      }
+    },
+    "interpretation_limit": "AF3 Mg-containing prediction versus AF2 monomer; differences cannot be attributed to Mg because prediction method and setup also differ."
+  },
+  "interpretation_limits": [
+    "This is a prediction, not an experimental structure or binding measurement.",
+    "A causal ion-induced conformational change requires a matched model without the ion and/or experimental validation.",
+    "Water molecules and substrate are absent unless included in the submitted model, so full metal coordination cannot be assessed.",
+    "The CIF B-factor column is treated as an AF3 per-atom confidence field, not an experimental thermal B-factor."
+  ]
+}

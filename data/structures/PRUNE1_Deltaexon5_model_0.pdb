@@ -1,5 +1,5 @@
 HEADER    PRUNE1 Deltaexon5 mutant (AF3)
-REMARK    In-frame deletion of residues 174-226 (exon 5)
+REMARK    In-frame deletion of WT residues 175-227 (exon 5); WT Gly174 retained
 REMARK    3106 atoms
 ATOM      1    N MET A   1     -11.381  13.528 -19.876  1.00 90.87           N
 ATOM      2   CA MET A   1     -10.476  14.039 -18.820  1.00 93.22           C

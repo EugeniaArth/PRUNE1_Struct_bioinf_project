@@ -1,5 +1,5 @@
 {
-  "accessed": "2026-11-23",
+  "accessed": "2026-12-19",
   "gene": "PRUNE1",
   "transcript": "ENST00000271620",
   "variant": "c.521-2A>G",
@@ -112,14 +112,5 @@
       }
     ]
   },
-  "coding_analysis": {
-    "hgvs_c": "c.521-2A>G",
-    "hgvs_p": null,
-    "variant_class": null,
-    "cds_position": 521,
-    "codon": 174,
-    "residue": 174,
-    "affected_exon": 5,
-    "nmd": null
-  }
+  "coding_analysis": null
 }

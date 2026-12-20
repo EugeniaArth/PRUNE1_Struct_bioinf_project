@@ -1,6 +1,6 @@
 condition	model	protein_length_aa	pTM	ipTM	ranking_score	mean_CA_confidence_DHH	mean_CA_confidence_DHHA2	mean_CA_confidence_C_tail	residue_mapping
-mutant_mg_aqp	0	400	0.61	0.89	0.94	84.79	93.85	40.53	mutant174-306=WT227-359; mutant307-400=WT360-453
-mutant_mg_aqp	1	400	0.6	0.87	0.92	86.16	94.05	36.57	mutant174-306=WT227-359; mutant307-400=WT360-453
-mutant_mg_aqp	2	400	0.61	0.86	0.92	84.98	93.95	41.31	mutant174-306=WT227-359; mutant307-400=WT360-453
-mutant_mg_aqp	3	400	0.61	0.88	0.91	84.61	93.71	41.37	mutant174-306=WT227-359; mutant307-400=WT360-453
-mutant_mg_aqp	4	400	0.6	0.86	0.89	84.63	93.72	41.38	mutant174-306=WT227-359; mutant307-400=WT360-453
+mutant_mg_aqp	0	400	0.61	0.89	0.94	84.79	93.98	40.53	mutant175-306=WT228-359; mutant307-400=WT360-453
+mutant_mg_aqp	1	400	0.6	0.87	0.92	86.16	94.19	36.57	mutant175-306=WT228-359; mutant307-400=WT360-453
+mutant_mg_aqp	2	400	0.61	0.86	0.92	84.98	94.07	41.31	mutant175-306=WT228-359; mutant307-400=WT360-453
+mutant_mg_aqp	3	400	0.61	0.88	0.91	84.61	93.84	41.37	mutant175-306=WT228-359; mutant307-400=WT360-453
+mutant_mg_aqp	4	400	0.6	0.86	0.89	84.63	93.86	41.38	mutant175-306=WT228-359; mutant307-400=WT360-453

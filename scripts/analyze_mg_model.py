@@ -6,10 +6,10 @@ confidence summaries, and (optionally) a DHH-core alignment to a reference
 monomer. The alignment is cross-model context, not a controlled apo/holo test.
 
 Example:
-  python3 analyze_mg_model.py \
-    --models-dir ../data/structures/PRUNE1_WT_Mg2_AF3
+  python3 scripts/analyze_mg_model.py \
+    --models-dir data/structures/PRUNE1_Mg_AQP_Comparison/mg_only
 
-Requires Biopython, NumPy, and Matplotlib.
+This analyzes Mg–protein contacts only; use `analyze_af3_contacts.py` for Mg–AQP and AQP–protein contacts. It accepts normalized `model_0.cif` / `summary_0.json` names as well as original AlphaFold Server filenames. Requires Biopython, NumPy, and Matplotlib.
 """
 
 import argparse
@@ -146,19 +146,44 @@ def main():
     models_dir = Path(args.models_dir).resolve()
     outdir = Path(args.outdir).resolve() if args.outdir else models_dir / "analysis"
     outdir.mkdir(parents=True, exist_ok=True)
-    cif_files = sorted(models_dir.glob("*_model_*.cif"))
+    cif_files = sorted(models_dir.glob("model_*.cif"), key=lambda p: int(p.stem.rsplit("_",1)[-1]))
     if not cif_files:
-        parser.error(f"No *_model_*.cif files found in {models_dir}")
+        cif_files = sorted(models_dir.glob("*_model_*.cif"), key=lambda p: int(p.stem.rsplit("_",1)[-1]))
+    if not cif_files:
+        parser.error(f"No model_#.cif or *_model_#.cif files found in {models_dir}")
+
+    request_path = models_dir / "job_request.json"
+    if not request_path.exists():
+        request_matches = sorted(models_dir.glob("*_job_request.json"))
+        request_path = request_matches[0] if request_matches else None
+    job_composition = {"protein_lengths_aa": [], "ions": [], "ligands": [], "template_flags": []}
+    if request_path:
+        request = parse_summary(request_path)
+        first = request[0] if isinstance(request, list) and request else request
+        for item in first.get("sequences", []):
+            if "proteinChain" in item:
+                chain_data = item["proteinChain"]
+                job_composition["protein_lengths_aa"].append(len(chain_data.get("sequence", "")))
+                job_composition["template_flags"].append(chain_data.get("useStructureTemplate"))
+            if "ion" in item:
+                job_composition["ions"].append(item["ion"])
+            if "ligand" in item:
+                job_composition["ligands"].append(item["ligand"])
 
     all_contacts = []
     model_scores = []
-    active_site_plddt = []
+    contact_residue_confidence = []
     for cif in cif_files:
         suffix = cif.stem.rsplit("_", 1)[-1]
         idx = int(suffix)
         contacts, protein_chain, protein_residues = model_contacts(cif, idx)
         all_contacts.extend(contacts)
-        summary_path = models_dir / f"{cif.stem.rsplit('_model_',1)[0]}_summary_confidences_{idx}.json"
+        normalized_summary = models_dir / f"summary_{idx}.json"
+        if normalized_summary.exists():
+            summary_path = normalized_summary
+        else:
+            prefix = cif.stem.rsplit("_model_",1)[0]
+            summary_path = models_dir / f"{prefix}_summary_confidences_{idx}.json"
         summary = parse_summary(summary_path) if summary_path.exists() else {}
         model_scores.append({
             "model": idx,
@@ -169,11 +194,15 @@ def main():
             "chain_pair_pae_min": summary.get("chain_pair_pae_min"),
             "has_clash": summary.get("has_clash"),
         })
-        for rnum in (28, 30, 106, 107, 108, 126, 127, 128, 148, 179):
-            if rnum in protein_chain and "CA" in protein_chain[rnum]:
-                active_site_plddt.append({"model": idx, "residue": rnum,
-                                          "resname": protein_chain[rnum].resname,
-                                          "ca_confidence_field": round(float(protein_chain[rnum]["CA"].bfactor), 2)})
+        used = set()
+        for contact in contacts:
+            for donor in contact["donors_within_3_2A"]:
+                rnum = int(donor["residue"])
+                if rnum not in used and rnum in protein_chain and "CA" in protein_chain[rnum]:
+                    contact_residue_confidence.append({"model": idx, "residue": rnum,
+                        "resname": protein_chain[rnum].resname,
+                        "ca_confidence_field": round(float(protein_chain[rnum]["CA"].bfactor), 2)})
+                    used.add(rnum)
 
     # Tabular contact output: one row per ion per model; atom-level donors are compactly listed.
     tsv_path = outdir / "mg_coordination_by_model.tsv"
@@ -213,20 +242,19 @@ def main():
         }
 
     result = {
-        "analysis": "AF3 predicted PRUNE1 + 2 Mg2+ ions",
-        "source_job_request": "fold_2026_12_18_09_56_job_request.json",
-        "input_sequence_length_aa": 453,
-        "template_use_requested": True,
+        "analysis": "AF3 predicted metal–protein contact analysis",
+        "source_job_request": request_path.name if request_path else None,
+        "job_composition": job_composition,
+        "input_protein_length_aa": len(protein_residues),
         "model_scores": model_scores,
-        "mg_sites": ion_summary,
-        "active_site_residue_ca_confidence_fields": active_site_plddt,
+        "metal_sites": ion_summary,
+        "contact_residue_ca_confidence_fields": contact_residue_confidence,
         "reference_alignment": alignment,
         "interpretation_limits": [
-            "This is a prediction with added Mg2+ ions, not an experimental structure or a matched apo/holo experiment.",
-            "A causal Mg-induced conformational change cannot be established without an otherwise identical AF3 run lacking Mg2+ or experimental validation.",
-            "Water molecules and substrate are absent, so complete Mg coordination geometry cannot be assessed.",
-            "The CIF B-factor column is treated as an AF3 per-atom confidence field, not as an experimental thermal B-factor.",
-            "The second ion site should be judged from ensemble consistency and donor geometry, not from the ion count supplied to the server alone."
+            "This is a prediction, not an experimental structure or binding measurement.",
+            "A causal ion-induced conformational change requires a matched model without the ion and/or experimental validation.",
+            "Water molecules and substrate are absent unless included in the submitted model, so full metal coordination cannot be assessed.",
+            "The CIF B-factor column is treated as an AF3 per-atom confidence field, not an experimental thermal B-factor."
         ],
     }
     json_path = outdir / "mg_model_analysis.json"

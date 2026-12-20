@@ -13,7 +13,7 @@ Four-condition comparison mode (writes a combined table, JSON, and figure):
     --mg-aqp-dir data/.../mg_aqp --mutant-mg-aqp-dir data/.../mutant_mg_aqp
 
 Each input directory contains model_0.cif ... model_4.cif and summary_0.json ...
-summary_4.json. Mutant residues 174-306 map to WT 227-359; mutant 307-400
+summary_4.json. Mutant residues 175-306 map to WT 228-359; mutant 307-400
 maps to WT 360-453. The script does not access external services.
 """
 
@@ -35,7 +35,7 @@ WT_REGIONS = {
 }
 MUTANT_REGIONS = {
     "DHH": (20, 172, 20, 172),
-    "DHHA2_surviving": (174, 306, 227, 359),
+    "DHHA2_surviving": (175, 306, 228, 359),
     "C_tail": (307, 400, 360, 453),
 }
 CONDITION_FLAGS = {
@@ -100,7 +100,7 @@ def contacts_for_model(structure, chain, model_idx, condition):
     ligand = [a for c in structure for r in c if r.resname.upper() == "AQP" for a in r]
     ions = [(c.id, a) for c in structure for r in c if r.resname.upper() == "MG" for a in r]
     is_mutant = condition == "mutant_mg_aqp"
-    def wt_num(n): return n if (not is_mutant or n <= 173) else n + 53
+    def wt_num(n): return n if (not is_mutant or n <= 174) else n + 53
     result = {"condition": condition, "model": model_idx, "mg_sites": [],
               "aqp_protein_atom_pairs_le_4A": 0, "aqp_contact_residues_input": [],
               "aqp_contact_residues_WT_equivalent": [],
@@ -155,7 +155,7 @@ def load_condition(condition, folder):
                "mean_CA_confidence_DHH": conf["DHH"],
                "mean_CA_confidence_DHHA2": conf.get("DHHA2_surviving", conf.get("DHHA2")),
                "mean_CA_confidence_C_tail": conf["C_tail"],
-               "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453" if mutant else "same numbering as WT"}
+               "residue_mapping": "mutant175-306=WT228-359; mutant307-400=WT360-453" if mutant else "same numbering as WT"}
         model_rows.append(row)
         contact_rows.append(contacts_for_model(structure, chain, i, condition))
         summaries.append(summ)
@@ -220,7 +220,7 @@ def comparison_mode(dirs, outdir):
                 "mean_CA_confidence_DHH":region_apo["DHH"]["mean_CA_confidence"],
                 "mean_CA_confidence_DHHA2_or_surviving":region_apo[dhha]["mean_CA_confidence"],
                 "mean_CA_confidence_C_tail":region_apo["C_tail"]["mean_CA_confidence"],
-                "residue_mapping":"mutant174-306=WT227-359; mutant307-400=WT360-453" if mutant else "same numbering as WT"})
+                "residue_mapping":"mutant175-306=WT228-359; mutant307-400=WT360-453" if mutant else "same numbering as WT"})
             contacts.append(contacts_for_model(structure,chain,i,condition))
     recurrence={}
     for cond in ("mg_aqp","mutant_mg_aqp"):
@@ -247,7 +247,7 @@ def comparison_mode(dirs, outdir):
         "C_tail":round(float(np.mean([r["C_tail_RMSD_vs_WT_Mg_AQP_A"] for r in rr])),2)}
     result={"condition_summaries":stats,"per_model_metrics":records,"contacts_per_model":contacts,
         "AQP_contact_residue_recurrence_WT_equivalent_numbering":recurrence,
-        "method":"Models were fitted to WT apo model 0 on DHH Cα residues 20-172. The mutant was additionally compared to WT Mg+AQP model 0 on the same DHH core. Mutant residues 174-306 map to WT 227-359; mutant 307-400 maps to WT 360-453.",
+        "method":"Models were fitted to WT apo model 0 on DHH Cα residues 20-172. The mutant was additionally compared to WT Mg+AQP model 0 on the same DHH core. Mutant residues 175-306 map to WT 228-359; mutant 307-400 maps to WT 360-453.",
         "limitations":["AF3 seeds are automatic and the five-model ensembles are unpaired.",
         "Large mutant DHHA2/C-tail RMSDs are uncertain predictions, not proof of an experimentally induced change.",
         "The C-terminal tail is low-confidence/disordered; its RMSD is especially difficult to interpret.",

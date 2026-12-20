@@ -1,9 +1,51 @@
 {
-  "wt_vs_mutant": {
-    "overall_rmsd": 50.24,
-    "num_aligned_atoms": 400,
-    "mutant_ptm": 0.55,
-    "mutant_ranking_score": 0.66,
-    "note": "RMSD is large because removal of inter-domain linker (53 aa) forces DHH and DHHA2 domains into abnormal relative orientation"
-  }
+  "wt": "data/structures/AF-Q86TP1-F1-model_v6.pdb",
+  "mut": "data/structures/PRUNE1_Deltaexon5_model_0.cif",
+  "wt_residues": 453,
+  "mut_residues": 400,
+  "mapping": "mutant 1-174 = WT 1-174; mutant 175-400 = WT 228-453",
+  "fit_region": "WT/mutant DHH C\u03b1 residues 20-172",
+  "fit_n_ca": 153,
+  "DHH_fit_rmsd_A": 0.386,
+  "all_mapped_rmsd_after_DHH_fit_A": 33.994,
+  "domain_rmsd_after_DHH_fit": {
+    "DHH domain": {
+      "mutant_range": [
+        20,
+        172
+      ],
+      "WT_range": [
+        20,
+        172
+      ],
+      "n_CA_pairs": 153,
+      "RMSD_A": 0.386
+    },
+    "DHHA2 surviving": {
+      "mutant_range": [
+        175,
+        306
+      ],
+      "WT_range": [
+        228,
+        359
+      ],
+      "n_CA_pairs": 132,
+      "RMSD_A": 40.12
+    },
+    "C-terminal tail": {
+      "mutant_range": [
+        307,
+        400
+      ],
+      "WT_range": [
+        360,
+        453
+      ],
+      "n_CA_pairs": 94,
+      "RMSD_A": 51.543
+    }
+  },
+  "sequence_mismatches": [],
+  "interpretation_limit": "WT AF2 and mutant AF3 predictions differ in modeling pipeline; structural differences are not experimental evidence of a mutation-induced change."
 }

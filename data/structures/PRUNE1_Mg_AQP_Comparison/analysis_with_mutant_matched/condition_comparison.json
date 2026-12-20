@@ -54,14 +54,14 @@
         0.61
       ],
       "mean_DHH_confidence": 85.0,
-      "mean_DHHA2_confidence": 93.9,
+      "mean_DHHA2_confidence": 94.0,
       "mean_Ctail_confidence": 40.2,
       "mean_DHH_RMSD_vs_apo_A": 0.49,
-      "mean_DHHA2_RMSD_vs_apo_A": 28.8,
+      "mean_DHHA2_RMSD_vs_apo_A": 28.85,
       "mean_Ctail_RMSD_vs_apo_A": 71.28,
       "mean_RMSD_vs_matched_WT_Mg_AQP_model0_A": {
         "DHH": 0.52,
-        "DHHA2_surviving": 27.86,
+        "DHHA2_surviving": 27.89,
         "C_tail": 99.91
       }
     }
@@ -361,15 +361,15 @@
       "ranking_score": 0.94,
       "DHH_fit_RMSD_A": 0.575,
       "DHH_RMSD_vs_apo_A": 0.575,
-      "DHHA2_or_surviving_RMSD_vs_apo_A": 28.942,
+      "DHHA2_or_surviving_RMSD_vs_apo_A": 28.99,
       "C_tail_RMSD_vs_apo_A": 70.044,
       "DHH_RMSD_vs_WT_Mg_AQP_A": 0.482,
-      "DHHA2_RMSD_vs_WT_Mg_AQP_A": 28.149,
+      "DHHA2_RMSD_vs_WT_Mg_AQP_A": 28.179,
       "C_tail_RMSD_vs_WT_Mg_AQP_A": 99.358,
       "mean_CA_confidence_DHH": 84.79,
-      "mean_CA_confidence_DHHA2_or_surviving": 93.85,
+      "mean_CA_confidence_DHHA2_or_surviving": 93.98,
       "mean_CA_confidence_C_tail": 40.53,
-      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+      "residue_mapping": "mutant175-306=WT228-359; mutant307-400=WT360-453"
     },
     {
       "condition": "mutant_mg_aqp",
@@ -380,15 +380,15 @@
       "ranking_score": 0.92,
       "DHH_fit_RMSD_A": 0.441,
       "DHH_RMSD_vs_apo_A": 0.441,
-      "DHHA2_or_surviving_RMSD_vs_apo_A": 28.701,
+      "DHHA2_or_surviving_RMSD_vs_apo_A": 28.747,
       "C_tail_RMSD_vs_apo_A": 88.066,
       "DHH_RMSD_vs_WT_Mg_AQP_A": 0.586,
-      "DHHA2_RMSD_vs_WT_Mg_AQP_A": 27.758,
+      "DHHA2_RMSD_vs_WT_Mg_AQP_A": 27.785,
       "C_tail_RMSD_vs_WT_Mg_AQP_A": 109.448,
       "mean_CA_confidence_DHH": 86.16,
-      "mean_CA_confidence_DHHA2_or_surviving": 94.05,
+      "mean_CA_confidence_DHHA2_or_surviving": 94.19,
       "mean_CA_confidence_C_tail": 36.57,
-      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+      "residue_mapping": "mutant175-306=WT228-359; mutant307-400=WT360-453"
     },
     {
       "condition": "mutant_mg_aqp",
@@ -399,15 +399,15 @@
       "ranking_score": 0.92,
       "DHH_fit_RMSD_A": 0.566,
       "DHH_RMSD_vs_apo_A": 0.566,
-      "DHHA2_or_surviving_RMSD_vs_apo_A": 28.513,
+      "DHHA2_or_surviving_RMSD_vs_apo_A": 28.558,
       "C_tail_RMSD_vs_apo_A": 66.976,
       "DHH_RMSD_vs_WT_Mg_AQP_A": 0.43,
-      "DHHA2_RMSD_vs_WT_Mg_AQP_A": 27.581,
+      "DHHA2_RMSD_vs_WT_Mg_AQP_A": 27.607,
       "C_tail_RMSD_vs_WT_Mg_AQP_A": 97.787,
       "mean_CA_confidence_DHH": 84.98,
-      "mean_CA_confidence_DHHA2_or_surviving": 93.95,
+      "mean_CA_confidence_DHHA2_or_surviving": 94.07,
       "mean_CA_confidence_C_tail": 41.31,
-      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+      "residue_mapping": "mutant175-306=WT228-359; mutant307-400=WT360-453"
     },
     {
       "condition": "mutant_mg_aqp",
@@ -418,15 +418,15 @@
       "ranking_score": 0.91,
       "DHH_fit_RMSD_A": 0.427,
       "DHH_RMSD_vs_apo_A": 0.427,
-      "DHHA2_or_surviving_RMSD_vs_apo_A": 28.975,
+      "DHHA2_or_surviving_RMSD_vs_apo_A": 29.022,
       "C_tail_RMSD_vs_apo_A": 61.318,
       "DHH_RMSD_vs_WT_Mg_AQP_A": 0.55,
-      "DHHA2_RMSD_vs_WT_Mg_AQP_A": 27.874,
+      "DHHA2_RMSD_vs_WT_Mg_AQP_A": 27.902,
       "C_tail_RMSD_vs_WT_Mg_AQP_A": 91.754,
       "mean_CA_confidence_DHH": 84.61,
-      "mean_CA_confidence_DHHA2_or_surviving": 93.71,
+      "mean_CA_confidence_DHHA2_or_surviving": 93.84,
       "mean_CA_confidence_C_tail": 41.37,
-      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+      "residue_mapping": "mutant175-306=WT228-359; mutant307-400=WT360-453"
     },
     {
       "condition": "mutant_mg_aqp",
@@ -437,15 +437,15 @@
       "ranking_score": 0.89,
       "DHH_fit_RMSD_A": 0.439,
       "DHH_RMSD_vs_apo_A": 0.439,
-      "DHHA2_or_surviving_RMSD_vs_apo_A": 28.891,
+      "DHHA2_or_surviving_RMSD_vs_apo_A": 28.938,
       "C_tail_RMSD_vs_apo_A": 70.02,
       "DHH_RMSD_vs_WT_Mg_AQP_A": 0.573,
-      "DHHA2_RMSD_vs_WT_Mg_AQP_A": 27.927,
+      "DHHA2_RMSD_vs_WT_Mg_AQP_A": 27.955,
       "C_tail_RMSD_vs_WT_Mg_AQP_A": 101.228,
       "mean_CA_confidence_DHH": 84.63,
-      "mean_CA_confidence_DHHA2_or_surviving": 93.72,
+      "mean_CA_confidence_DHHA2_or_surviving": 93.86,
       "mean_CA_confidence_C_tail": 41.38,
-      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+      "residue_mapping": "mutant175-306=WT228-359; mutant307-400=WT360-453"
     }
   ],
   "contacts_per_model": [
@@ -1577,7 +1577,7 @@
       }
     ]
   },
-  "method": "Models were fitted to WT apo model 0 on DHH C\u03b1 residues 20-172. The mutant was additionally compared to WT Mg+AQP model 0 on the same DHH core. Mutant residues 174-306 map to WT 227-359; mutant 307-400 maps to WT 360-453.",
+  "method": "Models were fitted to WT apo model 0 on DHH C\u03b1 residues 20-172. The mutant was additionally compared to WT Mg+AQP model 0 on the same DHH core. Mutant residues 175-306 map to WT 228-359; mutant 307-400 maps to WT 360-453.",
   "limitations": [
     "AF3 seeds are automatic and the five-model ensembles are unpaired.",
     "Large mutant DHHA2/C-tail RMSDs are uncertain predictions, not proof of an experimentally induced change.",

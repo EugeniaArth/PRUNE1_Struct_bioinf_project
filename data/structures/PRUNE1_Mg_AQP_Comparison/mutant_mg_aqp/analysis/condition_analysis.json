@@ -10,9 +10,9 @@
       "ipTM": 0.89,
       "ranking_score": 0.94,
       "mean_CA_confidence_DHH": 84.79,
-      "mean_CA_confidence_DHHA2": 93.85,
+      "mean_CA_confidence_DHHA2": 93.98,
       "mean_CA_confidence_C_tail": 40.53,
-      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+      "residue_mapping": "mutant175-306=WT228-359; mutant307-400=WT360-453"
     },
     {
       "condition": "mutant_mg_aqp",
@@ -22,9 +22,9 @@
       "ipTM": 0.87,
       "ranking_score": 0.92,
       "mean_CA_confidence_DHH": 86.16,
-      "mean_CA_confidence_DHHA2": 94.05,
+      "mean_CA_confidence_DHHA2": 94.19,
       "mean_CA_confidence_C_tail": 36.57,
-      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+      "residue_mapping": "mutant175-306=WT228-359; mutant307-400=WT360-453"
     },
     {
       "condition": "mutant_mg_aqp",
@@ -34,9 +34,9 @@
       "ipTM": 0.86,
       "ranking_score": 0.92,
       "mean_CA_confidence_DHH": 84.98,
-      "mean_CA_confidence_DHHA2": 93.95,
+      "mean_CA_confidence_DHHA2": 94.07,
       "mean_CA_confidence_C_tail": 41.31,
-      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+      "residue_mapping": "mutant175-306=WT228-359; mutant307-400=WT360-453"
     },
     {
       "condition": "mutant_mg_aqp",
@@ -46,9 +46,9 @@
       "ipTM": 0.88,
       "ranking_score": 0.91,
       "mean_CA_confidence_DHH": 84.61,
-      "mean_CA_confidence_DHHA2": 93.71,
+      "mean_CA_confidence_DHHA2": 93.84,
       "mean_CA_confidence_C_tail": 41.37,
-      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+      "residue_mapping": "mutant175-306=WT228-359; mutant307-400=WT360-453"
     },
     {
       "condition": "mutant_mg_aqp",
@@ -58,9 +58,9 @@
       "ipTM": 0.86,
       "ranking_score": 0.89,
       "mean_CA_confidence_DHH": 84.63,
-      "mean_CA_confidence_DHHA2": 93.72,
+      "mean_CA_confidence_DHHA2": 93.86,
       "mean_CA_confidence_C_tail": 41.38,
-      "residue_mapping": "mutant174-306=WT227-359; mutant307-400=WT360-453"
+      "residue_mapping": "mutant175-306=WT228-359; mutant307-400=WT360-453"
     }
   ],
   "contacts": [
@@ -375,9 +375,9 @@
       172
     ],
     "DHHA2_surviving": [
-      174,
+      175,
       306,
-      227,
+      228,
       359
     ],
     "C_tail": [

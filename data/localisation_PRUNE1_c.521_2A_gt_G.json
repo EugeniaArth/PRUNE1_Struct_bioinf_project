@@ -1,8 +1,9 @@
 {
-  "accessed": "2026-11-23",
+  "accessed": "2026-12-19",
   "gene": "PRUNE1",
   "uniprot": "Q86TP1",
   "variant": "c.521-2A>G",
+  "cdna_source": "data/PRUNE1_cdna.fasta",
   "domains": [
     {
       "accession": "IPR001667",
@@ -45,10 +46,15 @@
     {
       "consequence": "\u0394exon5",
       "affected_type": "deleted_region",
-      "residue_start": 174,
-      "residue_end": 226,
+      "residue_start": 175,
+      "residue_end": 227,
       "length_aa": 53,
-      "description": "deleted residues 174-226 (53 aa)"
+      "deleted_sequence": "TIILDCVNMDLKIGKATPKDSKYVEKLEALFPDLPKRNDIFDSLQKAKFDVSG",
+      "splice_product_sequence_in_changed_region": "",
+      "reference_protein_length": 453,
+      "splice_product_length": 400,
+      "mapping_method": "translate exon-skipped CDS, then identify the differing reference segment",
+      "description": "deleted WT residues 175-227 (53 aa); predicted splice-product length 400 aa"
     }
   ],
   "protein_length": 453
